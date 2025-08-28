@@ -1,0 +1,33 @@
+{
+"id": "eng_0001",
+"subject": "eng",
+"theme": "Present Simple",
+"skills": ["Grammar"],
+"topic": "Present Simple – third person singular",
+"grade": 11,
+"difficulty": "easy",
+"meta": { "tags": ["НМТ","grammar"], "timeLimitSec": 60, "version": 2 },
+"body": { "text": "She usually ____ to school by bus.", "media": [] },
+"variants": {
+"short_answer": { "answers": ["goes"] },
+"multiple_choice": {
+"options": ["go", "goes", "going", "gone"],
+"correct": [1],
+"shuffle": true
+},
+"boolean": {
+"statement": "У Present Simple для 'she' правильна форма дієслова — <b>'go'</b>.",
+"value": false
+},
+"sequence": {
+"items": [
+{"id":"s1","text":"Визначити час — Present Simple"},
+{"id":"s2","text":"Встановити, що підмет — 'she' (3 особа однини)"},
+{"id":"s3","text":"Додати закінчення -s до дієслова 'go' → 'goes'"}
+],
+"correctOrder": ["s1","s2","s3"]
+}
+},
+"explanation": "У Present Simple для третьої особи однини дієслово має закінчення -s, тому правильна форма — 'goes'.",
+"scoring": { "points": 1, "partialCredit": false }
+}

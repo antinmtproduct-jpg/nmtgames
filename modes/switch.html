@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>НМТ Switch — нескінченні картки</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+
+  <style>
+    :root{
+      --ok:#22c55e;
+      --bad:#ef4444;
+      --brand:#605bff;
+      --ring:rgba(96,91,255,.18);
+      --muted:#6b7280;
+    }
+    html,body{ overflow-x:hidden; }
+
+    /* Верхня панель статистики */
+    .stats{ display:flex; gap:10px; align-items:center; }
+    .stats .badge strong{ font-variant-numeric: tabular-nums; }
+
+    .progress{ height:6px; background:#ececff; border-radius:999px; overflow:hidden; }
+    .progress>div{ height:100%; width:0%; background:#5b5ce2; }
+
+    /* Дека з картками: нічого не обрізаємо, але рух картки обмежуємо в JS */
+    .deck-frame{ position:relative; height:520px; margin-top:18px; overflow:visible; }
+    .deck{ position:relative; height:100%; overflow:visible; transform:translateZ(0); perspective:1200px; }
+
+    /* Картка */
+    .card{
+      position:absolute; inset:0;
+      background:#fff;
+      border:1px solid var(--ring);
+      border-radius:28px;
+      box-shadow:0 24px 56px rgba(33, 24, 130, .12);
+      padding:24px 22px 18px;
+      display:flex; flex-direction:column;
+      will-change:transform,opacity,filter,background;
+      transform-origin:50% 60%;
+      user-select:none; touch-action:none;
+      pointer-events:none; /* тільки top реагує на події */
+      backface-visibility:hidden;
+    }
+    .card .cap{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+    .subject{ font-weight:700; font-size:14px; color:#111827; }
+    .theme{ font-size:12px; color:var(--muted); background:#f6f6ff; padding:6px 10px; border-radius:999px; border:1px solid #ededff; }
+
+    .question{ flex:1; display:flex; align-items:center; justify-content:center; text-align:center; }
+    .question h2{ font-size:22px; line-height:1.35; margin:0; }
+    .skill{ margin-top:10px; text-align:center; font-size:12px; color:#475569; }
+
+    /* Стопка: “приємно видно” наступні */
+    .card.top{ z-index:3; pointer-events:auto; }
+    .card.under{ z-index:2; transform:scale(.985) translateY(14px) rotate(-1deg); filter:blur(2px); opacity:.96; }
+    .card.under2{ z-index:1; transform:scale(.97) translateY(28px) rotate(1deg);  filter:blur(3px);  opacity:.9; }
+
+    /* Підняття підкладки */
+    .card.promote{
+      transition: transform .36s cubic-bezier(.22,.61,.36,1),
+                  filter .36s cubic-bezier(.22,.61,.36,1),
+                  opacity .36s cubic-bezier(.22,.61,.36,1);
+      transform: scale(1) translateY(0) rotate(0deg);
+      filter: blur(0); opacity:1;
+    }
+
+    /* Виліт активної + підсвітка результату */
+    .fly{
+      transition: transform .36s cubic-bezier(.22,.61,.36,1),
+                  opacity   .36s cubic-bezier(.22,.61,.36,1),
+                  background .28s ease;
+    }
+    .fly-right{ transform:translate3d(190px,0,0) rotate(6deg);  opacity:0; }
+    .fly-left { transform:translate3d(-190px,0,0) rotate(-6deg); opacity:0; }
+    .result-ok{ box-shadow:0 24px 56px rgba(34,197,94,.18); background:linear-gradient(180deg, rgba(34,197,94,.08), rgba(255,255,255,1) 40%); }
+    .result-bad{ box-shadow:0 24px 56px rgba(239,68,68,.18);  background:linear-gradient(180deg, rgba(239,68,68,.08), rgba(255,255,255,1) 40%); }
+
+    /* Підказки-бейджі під час перетягування */
+    .float-badge{
+      position:absolute; top:50%; transform:translateY(-50%);
+      background:#fff; border-radius:14px; padding:8px 12px; font-weight:700;
+      opacity:0; border:2px solid transparent; pointer-events:none;
+    }
+    .like { right:14px; border-color:var(--ok);  color:var(--ok); }
+    .nope { left:14px;  border-color:var(--bad); color:var(--bad); }
+
+    /* Кнопки внизу */
+    .switch-actions{ display:flex; justify-content:center; gap:14px; margin-top:48px; }
+    .circle{
+      width:128px; height:60px; border-radius:999px; border:1px solid #ececf8; background:#fff;
+      display:grid; place-items:center; font-size:24px; cursor:pointer; transition:transform .12s ease;
+      box-shadow:0 10px 24px rgba(0,0,0,.06);
+    }
+    .circle:active{ transform:scale(.96); }
+  </style>
+
+  <!-- MathJax -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(','\\)'], ['$', '$']], displayMath: [['\\[','\\]'], ['$$','$$']] },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <div class="hstack">
+        <a class="btn" href="../index.html">← Назад</a>
+        <span class="badge">Switch / Так–Ні</span>
+      </div>
+      <div class="stats">
+        <span class="badge">Завдань: <strong id="st-total">0</strong></span>
+        <span class="badge">Правильно: <strong id="st-correct">0</strong></span>
+        <span class="badge"><strong id="st-percent">0%</strong></span>
+      </div>
+    </div>
+
+    <div class="progress" style="width:320px;margin-left:auto;margin-right:0;">
+      <div id="st-bar"></div>
+    </div>
+
+    <div class="deck-frame">
+      <div class="deck" id="deck"></div>
+    </div>
+
+    <div class="switch-actions">
+      <button class="circle" id="btn-no" aria-label="Ні">👎</button>
+      <button class="circle" id="btn-yes" aria-label="Так">👍</button>
+    </div>
+  </div>
+
+  <script src="../libs/jquery.min.js"></script>
+  <script src="../engine/loader.js"></script>
+  <!-- renderers/scoring не потрібні в цьому режимі -->
+  <script src="switch.js"></script>
+</body>
+</html>

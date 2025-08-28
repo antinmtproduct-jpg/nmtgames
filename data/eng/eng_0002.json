@@ -1,0 +1,33 @@
+{
+"id": "eng_0002",
+"subject": "eng",
+"theme": "Past Continuous",
+"skills": ["Grammar"],
+"topic": "Past Continuous – interrupted actions",
+"grade": 11,
+"difficulty": "medium",
+"meta": { "tags": ["НМТ","grammar"], "timeLimitSec": 60, "version": 2 },
+"body": { "text": "We ____ dinner when she called.", "media": [] },
+"variants": {
+"short_answer": { "answers": ["were having"] },
+"multiple_choice": {
+"options": ["have", "had", "are having", "were having"],
+"correct": [3],
+"shuffle": true
+},
+"boolean": {
+"statement": "Правильна форма — 'We <b>had</b> dinner when she called.'",
+"value": false
+},
+"sequence": {
+"items": [
+{"id":"s1","text":"Визначити, що дія в минулому тривала і була перервана"},
+{"id":"s2","text":"Застосувати час Past Continuous"},
+{"id":"s3","text":"Побудувати форму: 'we were having'"}
+],
+"correctOrder": ["s1","s2","s3"]
+}
+},
+"explanation": "Дія, що тривала в минулому ('we were having dinner'), була перервана іншою ('she called'), тому потрібен час Past Continuous.",
+"scoring": { "points": 1, "partialCredit": false }
+}

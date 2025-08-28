@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Міні-НМТ</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+    <script>
+    window.MathJax = {
+        tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']]
+        },
+        options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+    };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <div class="hstack"><a class="btn" href="../index.html">← Назад</a><span class="badge">10 випадкових завдань</span></div>
+      <div class="progress" style="width:220px;"><div id="bar"></div></div>
+    </div>
+    <div id="root"></div>
+  </div>
+
+  <script src="../libs/jquery.min.js"></script>
+  <script src="../engine/loader.js"></script>
+  <script src="../engine/renderers.js"></script>
+  <script src="../engine/scoring.js"></script>
+  <script src="mini.js"></script>
+</body>
+</html>

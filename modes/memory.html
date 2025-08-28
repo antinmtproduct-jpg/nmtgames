@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>НМТ — Memory Cards</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <style>
+    :root{
+      --ok:#22c55e; --bad:#ef4444; --ring:rgba(96,91,255,.18);
+      --muted:#6b7280; --brand:#5b5ce2;
+      --sub-math:#e9f2ff; --sub-ukr:#f8f3ff; --sub-eng:#f4fff6; --sub-history:#fff8f0;
+    }
+    html,body{ overflow-x:hidden; }
+
+    .topbar{ display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .stats{ display:flex; gap:10px; }
+    .stats .badge strong{ font-variant-numeric:tabular-nums; }
+
+    .prompt{
+      margin-top:14px; padding:12px 16px; background:#fff; border:1px solid #eef; border-radius:14px;
+      color:#111827; box-shadow:0 8px 24px rgba(0,0,0,.04);
+    }
+    .prompt small{ color:var(--muted); }
+
+    /* Поле 4x2 на десктопі, 2x4 на вузьких екранах */
+    .board-wrap{ margin-top:18px; }
+    .board{
+      display:grid; gap:14px;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+    }
+    @media (max-width: 780px){
+      .board{ grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+
+    .card{
+      position:relative; height:148px; background:#fff; border:1px solid var(--ring); border-radius:18px;
+      box-shadow:0 12px 28px rgba(33,24,130,.08);
+      transform-style:preserve-3d; transition:transform .36s cubic-bezier(.22,.61,.36,1), box-shadow .2s;
+      cursor:pointer; user-select:none; overflow:hidden;
+    }
+    .card.locked{ cursor:default; }
+    .card:hover{ box-shadow:0 16px 36px rgba(33,24,130,.12); }
+    .face, .back{
+      position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:14px;
+      backface-visibility:hidden; border-radius:inherit;
+    }
+    .face{ background:#fff; transform:rotateY(0deg); }
+    .back{ color:#111827; font-weight:700; transform:rotateY(180deg); }
+    .flipped .face{ transform:rotateY(180deg); }
+    .flipped .back{ transform:rotateY(360deg); }
+
+    .subject-pill{
+      position:absolute; top:8px; left:8px; font-size:11px; padding:4px 8px; border-radius:999px; border:1px solid #eee; background:#fff; color:#475569;
+    }
+    .label-pill{
+      position:absolute; top:8px; right:8px; font-size:11px; padding:4px 8px; border-radius:999px; border:1px solid #eee; background:#fff; color:#475569;
+    }
+
+    /* кольори «спинки» за предметами */
+    .back.math{ background:var(--sub-math); }
+    .back.ukr{ background:var(--sub-ukr); }
+    .back.eng{ background:var(--sub-eng); }
+    .back.history{ background:var(--sub-history); }
+
+    /* ефекти станів */
+    .card.good{ animation:flashOk .42s ease both; }
+    .card.bad { animation:flashBad .42s ease both; }
+    @keyframes flashOk { from{box-shadow:0 0 0 0 rgba(34,197,94,.0);} 50%{box-shadow:0 0 0 6px rgba(34,197,94,.25);} to{box-shadow:0 12px 28px rgba(33,24,130,.08);} }
+    @keyframes flashBad{ from{box-shadow:0 0 0 0 rgba(239,68,68,.0);} 50%{box-shadow:0 0 0 6px rgba(239,68,68,.25);} to{box-shadow:0 12px 28px rgba(33,24,130,.08);} }
+
+    .toolbar-right{ display:flex; gap:10px; align-items:center; }
+    .btn-secondary{ background:#fff; border:1px solid #e9e9ff; color:#374151; }
+  </style>
+
+  <!-- MathJax for formulas -->
+  <script>
+    window.MathJax = {
+      tex:{ inlineMath:[['\\(','\\)'],['$','$']], displayMath:[['\\[','\\]'],['$$','$$']] },
+      options:{ skipHtmlTags:['script','noscript','style','textarea','pre','code'] }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="hstack">
+        <a class="btn" href="../index.html">← Назад</a>
+        <span class="badge">Memory Cards</span>
+      </div>
+      <div class="toolbar-right">
+        <div class="stats">
+          <span class="badge">Спроб: <strong id="st-tries">0</strong></span>
+          <span class="badge">Знайдено: <strong id="st-found">0</strong>/4</span>
+        </div>
+        <button id="btn-new" class="btn btn-secondary">Новий раунд</button>
+      </div>
+    </div>
+
+    <div class="prompt" id="prompt">
+      <strong>Знайди пари:</strong> <span id="lbl-left">термін</span> ↔ <span id="lbl-right">визначення</span>
+      <br><small id="context">Мікс предметів</small>
+    </div>
+
+    <div class="board-wrap">
+      <div id="board" class="board"></div>
+    </div>
+  </div>
+
+  <script src="../libs/jquery.min.js"></script>
+  <script src="../engine/loader.js"></script>
+  <script src="memory.js"></script>
+</body>
+</html>

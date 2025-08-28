@@ -1,0 +1,247 @@
+/* ===== Antischool Base (Fonts, Colors, Reset) ===== */
+
+/* 1) Fonts: Commissioner (weights per guide) */
+@import url("https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&display=swap");
+
+/* 2) Color tokens (from style guide) */
+
+html, body { width: 100%; overflow-x: hidden; height: 100vh;} /* запобігає росту сторінки по X */
+
+:root{
+  /* Core brand */
+  --primary:#1D19B4;          /* фіолетово-синій (Primary) */      /* Styles.pdf */
+  --primary-10:#EDE7FF;       /* світлий фон елементів */           /* Styles.pdf */
+  --surface:#FFFFFF;          /* базовий білий */
+  --bg:#F6F7FC;               /* Cellar Fog – світлий фон секцій */ /* Styles.pdf */
+
+  /* Accents */
+  --accent-amber:#F6B801;     /* жовтий акцент */                   /* Styles.pdf */
+  --accent-orange:#EE8602;    /* помаранчевий акцент */             /* Styles.pdf */
+
+  /* Greys */
+  --ink:#111827;              /* майже чорний для тексту */
+  --subtle:#6B7280;           /* сірий для другорядного тексту */
+  --line:#E9ECF5;             /* світла лінія/бордер */
+  --ring:rgba(96,91,255,.18); /* підсвіт бордера (із попередніх макетів) */
+
+  /* Feedback */
+  --ok:#22C55E;
+  --bad:#EF4444;
+
+  /* Radii & shadows */
+  --radius-lg:28px;
+  --radius-md:18px;
+  --shadow-sm:0 6px 16px rgba(0,0,0,.06);
+  --shadow-md:0 12px 28px rgba(33,24,130,.08);
+  --shadow-lg:0 24px 56px rgba(33,24,130,.12);
+
+  /* Typography scale (Typography.pdf) */
+  --h1:52px;   /* H1 Semibold 52 */
+  --h2:40px;   /* H2 Semibold 40 */
+  --h3:28px;   /* H3 Medium 28  */
+  --h4:24px;   /* H4 Semibold 24 */
+  --b1:20px;   /* B1 Semibold 20 */
+  --b2:20px;   /* B2 Medium 20   */
+  --b3:20px;   /* B3 Medium 20 Italic – стилізуємо класом .italic */
+  --b4:18px;   /* B4 Medium 18   */
+  --b5:16px;   /* B5 Medium 16   */
+}
+
+/* 3) Reset / base */
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; font-family:"Commissioner", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--ink); background:var(--surface); }
+img{ max-width:100%; display:block; }
+a{ color:var(--primary); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+button{ font-family:inherit; }
+
+/* ===== Typography ===== */
+h1,h2,h3,h4{ margin:0 0 12px; line-height:1.15; color:var(--ink); }
+h1{ font-size:var(--h1); font-weight:600; }
+h2{ font-size:var(--h2); font-weight:600; }
+h3{ font-size:var(--h3); font-weight:500; }
+h4{ font-size:var(--h4); font-weight:600; }
+
+.b1{ font-size:var(--b1); font-weight:600; }
+.b2{ font-size:var(--b2); font-weight:500; }
+.b3{ font-size:var(--b3); font-weight:500; font-style:italic; }
+.b4{ font-size:var(--b4); font-weight:500; }
+.b5{ font-size:var(--b5); font-weight:500; color:var(--subtle); }
+.muted{ color:var(--subtle); }
+
+/* ===== Layout helpers ===== */
+.container{ max-width:1040px; padding:20px; margin:0 auto; }
+.section{ background:var(--bg); border:1px solid var(--line); border-radius:var(--radius-lg); padding:20px; }
+.hstack{ display:flex; gap:10px; align-items:center; }
+.vstack{ display:flex; flex-direction:column; gap:10px; }
+.spacer{ flex:1; }
+
+/* ===== Buttons ===== */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:12px 18px; border-radius:999px; border:1px solid transparent; background:var(--primary); color:#fff;
+  font-weight:600; font-size:16px; box-shadow:var(--shadow-sm); transition:all .18s ease;
+}
+.btn:hover{ filter:brightness(0.96); box-shadow:var(--shadow-md); transform:translateY(-1px); }
+.btn:active{ transform:translateY(0); }
+
+.btn-outline{
+  background:#fff; color:var(--primary); border-color:var(--primary-10);
+}
+.btn-warning{ background:var(--accent-amber); color:#1f2937; }
+.btn-ghost{
+  background:#fff; color:#374151; border:1px solid #E9E9FF;
+}
+
+/* ===== Badges / Pills ===== */
+.badge{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:6px 10px; border-radius:999px; font-size:12px; font-weight:600; margin-top: 16px; margin-bottom: 16px;
+  background:var(--primary-10); color:var(--primary); border:1px solid #EDE7FF;
+}
+.badge.gray{ background:#F2F4F8; color:#475569; border-color:#ECEFF5; }
+.badge.ok{ background:rgba(34,197,94,.10); color:var(--ok); border-color:rgba(34,197,94,.25); }
+.badge.bad{ background:rgba(239,68,68,.10); color:var(--bad); border-color:rgba(239,68,68,.25); }
+
+/* ===== Cards (quiz/swipe/memory) ===== */
+.card, .card-task{
+  background:#fff; border:1px solid var(--ring); border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-md); padding:22px;
+}
+.card h2, .card-task h2{ font-size:var(--h3); font-weight:500; }
+
+/* Дека для свайпу (не обрізати трансформації) */
+.deck-frame{ position:relative; overflow:visible; }
+.deck{ position:relative; overflow:visible; transform:translateZ(0); }
+
+/* Свайп-картка */
+.card-swipe{
+  position:absolute; inset:0; background:#fff; border:1px solid var(--ring);
+  border-radius:var(--radius-lg); box-shadow:var(--shadow-lg); padding:24px;
+  will-change:transform,opacity,filter; transform-origin:50% 60%; backface-visibility:hidden;
+}
+.card-swipe.top{ z-index:3; }
+.card-swipe.under{ z-index:2; transform:scale(.985) translateY(14px); filter:blur(2px); opacity:.96; }
+.card-swipe.under2{ z-index:1; transform:scale(.97) translateY(28px); filter:blur(3px); opacity:.9; }
+.card-swipe .hint{ position:absolute; top:12px; right:12px; font-size:12px; color:var(--subtle); background:#fff; border:1px solid #eee; border-radius:999px; padding:6px 10px; box-shadow:var(--shadow-sm); }
+
+/* Memory cards */
+.memory-card{
+  position:relative; height:148px; background:#fff; border:1px solid var(--ring);
+  border-radius:18px; box-shadow:var(--shadow-md); transform-style:preserve-3d;
+  transition:transform .36s cubic-bezier(.22,.61,.36,1), box-shadow .2s; cursor:pointer; overflow:hidden;
+}
+.memory-card .face, .memory-card .back{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:14px; backface-visibility:hidden; border-radius:inherit;
+}
+.memory-card .face{ background:#fff; transform:rotateY(0deg); }
+.memory-card .back{ transform:rotateY(180deg); }
+.memory-card.flipped .face{ transform:rotateY(180deg); }
+.memory-card.flipped .back{ transform:rotateY(360deg); }
+
+/* ===== Inputs / Options ===== */
+.option{
+  display:flex; align-items:flex-start; gap:10px; margin-top: 16px; min-width: 16%;
+  padding:12px 14px; border:1px solid var(--line); border-radius:14px; background:#fff; transition:border-color .15s ease, box-shadow .15s ease;
+}
+.option:hover{ border-color:var(--primary-10); box-shadow:var(--shadow-sm); }
+.option.correct{ border-color:rgba(34,197,94,.35); background:rgba(34,197,94,.06); }
+.option.wrong{ border-color:rgba(239,68,68,.35); background:rgba(239,68,68,.06); }
+
+/* ===== Toolbar / Header ===== */
+.toolbar{
+  display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:10px;
+}
+.progress{ height:6px; background:var(--primary-10); border-radius:999px; overflow:hidden; box-shadow:inset 0 0 0 1px #EDE7FF; }
+.progress > div{ height:100%; width:0%; background:var(--primary); transition:width .25s ease; }
+
+/* ===== Utilities ===== */
+.shadow-sm{ box-shadow:var(--shadow-sm); }
+.shadow-md{ box-shadow:var(--shadow-md); }
+.shadow-lg{ box-shadow:var(--shadow-lg); }
+.round{ border-radius:999px; }
+.center{ display:grid; place-items:center; }
+.hidden{ display:none !important; }
+.text-center{ text-align:center; }
+
+/* ===== Subject tags (якщо треба відрізняти спинки карток) ===== */
+.subj-math{ background:#E9F2FF; }
+.subj-ukr{ background:#F8F3FF; }
+.subj-eng{ background:#F4FFF6; }
+.subj-history{ background:#FFF8F0; }
+
+/* ===== Links as buttons in tiles (MAIN PAGE vibe) ===== */
+.tile{
+  display:flex; flex-direction:column; gap:10px; padding:18px; border:1px solid var(--line);
+  background:#fff; border-radius:20px; box-shadow:var(--shadow-sm); transition:transform .15s ease, box-shadow .15s ease;
+}
+.tile:hover{ transform:translateY(-2px); box-shadow:var(--shadow-md); }
+.tile .tile-title{ font-size:18px; font-weight:600; }
+/* ===== Main page fixes ===== */
+
+/* Хедер з логотипом */
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.header .inner {
+  max-width: 1040px; margin: 0 auto; padding: 16px 20px;
+  display: flex; align-items: center; gap: 16px;
+}
+.brand-logo { width: 32%;border-radius: 12px; }
+.brand-title { font-size: 22px; font-weight: 700; letter-spacing: .2px; }
+
+/* Заголовок сторінки — не настільки великий, як H1 у гайді */
+.page-title {
+  font-size: var(--h2); font-weight: 600; line-height: 1.15;
+  margin: 24px 0 8px;
+}
+
+/* Сітка плиток */
+.tiles {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px; margin-top: 14px;
+}
+@media (max-width: 760px) { .tiles { grid-template-columns: 1fr; } }
+
+.tile {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 18px; background: #fff; border: 1px solid var(--line);
+  border-radius: 20px; box-shadow: var(--shadow-sm);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.tile h3 { font-size: 20px; font-weight: 600; margin: 0; }
+.tile p  { font-size: 14px; color: var(--subtle); margin: 0; }
+.tile .actions { margin-top: 10px; display: flex; gap: 8px; }
+
+/* Прибрати випадкові «лінії» ліворуч, якщо вони лишилися від старого css */
+body::before, body::after { content:none !important; }
+
+/* Зменшення дефолтного h1 на сторінках, де немає .page-title */
+h1 { font-size: clamp(28px, 4vw, var(--h2)); }
+
+/* === Swipe mode enhancements === */
+
+/* Клас .fly: НЕ анімуємо background transition'ом — лише transform/opacity */
+.fly{
+  transition: transform .36s cubic-bezier(.22,.61,.36,1),
+              opacity   .36s cubic-bezier(.22,.61,.36,1);
+}
+
+/* Плавна підсвітка картки (IN→HOLD→OUT) — без змін body */
+@keyframes pulseOk {
+  0%   { box-shadow:0 24px 56px rgba(33,24,130,.12); background:#fff; }
+  20%  { box-shadow:0 24px 56px rgba(34,197,94,.22); background:linear-gradient(180deg, rgba(34,197,94,.10), #fff 42%); }
+  70%  { box-shadow:0 24px 56px rgba(34,197,94,.22); background:linear-gradient(180deg, rgba(34,197,94,.10), #fff 42%); }
+  100% { box-shadow:0 24px 56px rgba(33,24,130,.12); background:#fff; }
+}
+@keyframes pulseBad {
+  0%   { box-shadow:0 24px 56px rgba(33,24,130,.12); background:#fff; }
+  20%  { box-shadow:0 24px 56px rgba(239,68,68,.22); background:linear-gradient(180deg, rgba(239,68,68,.10), #fff 42%); }
+  70%  { box-shadow:0 24px 56px rgba(239,68,68,.22); background:linear-gradient(180deg, rgba(239,68,68,.10), #fff 42%); }
+  100% { box-shadow:0 24px 56px rgba(33,24,130,.12); background:#fff; }
+}
+
+.result-ok  { animation: pulseOk 700ms ease-in-out; }
+.result-bad { animation: pulseBad 700ms ease-in-out; }

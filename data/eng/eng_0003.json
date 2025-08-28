@@ -1,0 +1,33 @@
+{
+"id": "eng_0003",
+"subject": "eng",
+"theme": "Passive Voice",
+"skills": ["Grammar"],
+"topic": "Passive Voice – Past Simple",
+"grade": 11,
+"difficulty": "easy",
+"meta": { "tags": ["НМТ","grammar"], "timeLimitSec": 60, "version": 2 },
+"body": { "text": "The invitation ____ yesterday.", "media": [] },
+"variants": {
+"short_answer": { "answers": ["was sent", "Was sent"] },
+"multiple_choice": {
+"options": ["sent", "was sent", "is sent", "sends"],
+"correct": [1],
+"shuffle": true
+},
+"boolean": {
+"statement": "Правильна форма — 'The invitation <b>was</b> sent yesterday.'",
+"value": true
+},
+"sequence": {
+"items": [
+{"id":"s1","text":"Визначити підмет 'invitation' (однина)"},
+{"id":"s2","text":"Застосувати пасивний стан у Past Simple"},
+{"id":"s3","text":"Утворити правильну форму: 'was sent'"}
+],
+"correctOrder": ["s1","s2","s3"]
+}
+},
+"explanation": "Оскільки підмет — однина ('invitation'), у пасиві Past Simple правильно вживати 'was sent'.",
+"scoring": { "points": 1, "partialCredit": false }
+}

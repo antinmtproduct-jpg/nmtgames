@@ -1,0 +1,28 @@
+{
+  "files": [
+    "data/math/math_0001.json",
+    "data/math/math_0002.json",
+    "data/math/math_0003.json",
+    "data/math/math_0004.json",
+    "data/math/math_0005.json",
+    "data/math/math_0006.json",
+    "data/math/math_0007.json",
+    "data/ukr/ukr_0001.json",
+    "data/ukr/ukr_0002.json",
+    "data/ukr/ukr_0003.json",
+    "data/ukr/ukr_0004.json", 
+    "data/ukr/ukr_0005.json", 
+    "data/eng/eng_0001.json",
+    "data/eng/eng_0002.json",
+    "data/eng/eng_0003.json",
+    "data/eng/eng_0004.json",
+    "data/eng/eng_0005.json",
+    "data/eng/eng_0006.json",
+    "data/eng/eng_0007.json",
+    "data/history/history_0001.json",
+    "data/history/history_0002.json",
+    "data/history/history_0003.json",
+    "data/history/history_0004.json",
+    "data/history/history_0005.json"
+  ]
+}

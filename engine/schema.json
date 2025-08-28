@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["id","subject","body","variants","meta"],
+  "properties": {
+    "id": {"type":"string"},
+    "subject": {"type":"string"},
+    "topic": {"type":["string","null"]},
+    "grade": {"type":["integer","string","null"]},
+    "difficulty": {"type":["string","null"]},
+    "meta": {
+      "type":"object",
+      "properties":{
+        "tags":{"type":"array","items":{"type":"string"}},
+        "timeLimitSec":{"type":["integer","null"]},
+        "version":{"type":"integer"}
+      },
+      "required":["version"]
+    },
+    "body": {
+      "type":"object",
+      "properties":{"text":{"type":"string"},"media":{"type":"array"}},
+      "required":["text"]
+    },
+    "variants": {
+      "type":"object",
+      "properties": {
+        "multiple_choice": {
+          "type":"object",
+          "properties":{
+            "options":{"type":"array","items":{"type":"string"}},
+            "correct":{"type":"array","items":{"type":"integer"}},
+            "shuffle":{"type":"boolean"}
+          },
+          "required":["options","correct"]
+        },
+        "short_answer": {
+          "type":"object",
+          "properties":{"answers":{"type":"array","items":{"type":"string"}}},
+          "required":["answers"]
+        },
+        "boolean": {
+          "type":"object",
+          "properties":{"statement":{"type":"string"},"value":{"type":"boolean"}},
+          "required":["value"]
+        },
+        "match": {
+          "type":"object",
+          "properties":{
+            "left":{"type":"array"},
+            "right":{"type":"array"},
+            "pairs":{"type":"array"}
+          },
+          "required":["left","right","pairs"]
+        },
+        "sequence": {
+          "type":"object",
+          "properties":{
+            "items":{"type":"array"},
+            "correctOrder":{"type":"array"}
+          },
+          "required":["items","correctOrder"]
+        }
+      },
+      "minProperties": 1
+    },
+    "explanation": {"type":["string","null"]},
+    "scoring": {"type":["object","null"]}
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "math_0001",
+  "subject": "math",
+  "theme": "Квадратні рівняння",
+  "skills": ["Алгебра", "Рівняння"],
+  "topic": "Квадратні рівняння",
+  "grade": 11,
+  "difficulty": "medium",
+  "meta": { "tags": ["НМТ","алгебра"], "timeLimitSec": 60, "version": 2 },
+  "body": { "text": "Розв’яжіть рівняння \\(x^2 - 5x + 6 = 0\\)", "media": [] },
+  "variants": {
+    "short_answer": { "answers": ["2 і 3", "2,3", "2 та 3", "2, 3"] },
+    "multiple_choice": {
+      "options": ["\\(1 \\text{ і } 6\\)", "\\(2 \\text{ і } 3\\)", "\\(3 \\text{ і } 5\\)", "інше"],
+      "correct": [1],
+      "shuffle": true
+    },
+    "boolean": { "statement": "У рівняння \\(x^2 - 5x + 6 = 0\\) корені — 2 і 3.", "value": true },
+    "sequence": {
+      "items": [
+        {"id":"s1","text":"Знайти дискримінант \\(D = b^2 - 4ac\\)"},
+        {"id":"s2","text":"Підставити у формулу коренів \\(x_{1,2} = \\frac{-b \\pm \\sqrt{D}}{2a}\\)"},
+        {"id":"s3","text":"Обчислити значення коренів"}
+      ],
+      "correctOrder": ["s1","s2","s3"]
+    }
+  },
+  "explanation": "Факторизація: \\(x^2 - 5x + 6 = (x-2)(x-3)\\) → корені \\(2\\) і \\(3\\).",
+  "scoring": { "points": 1, "partialCredit": false }
+}

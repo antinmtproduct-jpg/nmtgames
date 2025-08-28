@@ -1,0 +1,33 @@
+{
+"id": "eng_0004",
+"subject": "eng",
+"theme": "Articles",
+"skills": ["Grammar"],
+"topic": "Articles with superlatives",
+"grade": 11,
+"difficulty": "easy",
+"meta": { "tags": ["НМТ","grammar"], "timeLimitSec": 60, "version": 2 },
+"body": { "text": "This is ____ best cake I’ve ever tried.", "media": [] },
+"variants": {
+"short_answer": { "answers": ["the", "The"] },
+"multiple_choice": {
+"options": ["a", "the", "— (no article)", "an"],
+"correct": [1],
+"shuffle": true
+},
+"boolean": {
+"statement": "Зі ступенем найвищого порівняння завжди вживається артикль 'the'.",
+"value": true
+},
+"sequence": {
+"items": [
+{"id":"s1","text":"Визначити прикметник у найвищому ступені — 'best'"},
+{"id":"s2","text":"Пригадати правило: з найвищим ступенем вживається 'the'"},
+{"id":"s3","text":"Заповнити пропуск: 'the best cake'"}
+],
+"correctOrder": ["s1","s2","s3"]
+}
+},
+"explanation": "З найвищим ступенем прикметників завжди вживається артикль 'the', тому правильно — 'the best cake'.",
+"scoring": { "points": 1, "partialCredit": false }
+}

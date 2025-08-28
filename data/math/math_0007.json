@@ -1,0 +1,52 @@
+{
+  "id": "math_0007",
+  "subject": "math",
+  "theme": "Площа трапеції",
+  "skills": ["Геометрія", "Планіметрія"],
+  "topic": "Формула площі трапеції",
+  "grade": 11,
+  "difficulty": "easy",
+  "meta": {
+    "tags": ["НМТ", "геометрія"],
+    "timeLimitSec": 60,
+    "version": 2
+  },
+  "body": {
+    "text": "Відомо сторони трапеції: основи 8 см і 14 см, а висота 5 см. Знайдіть площу трапеції.",
+    "media": []
+  },
+  "variants": {
+    "short_answer": {
+      "answers": ["55", "S=55", "S = 55", "площа = 55"]
+    },
+    "multiple_choice": {
+      "options": [
+        "110",
+        "55",
+        "44",
+        "22",
+        "60"
+      ],
+      "correct": [1],
+      "shuffle": true
+    },
+    "boolean": {
+      "statement": "Площа трапеції з основами 8 і 14 та висотою 5 дорівнює 55.",
+      "value": true
+    },
+    "sequence": {
+      "items": [
+        {"id": "s1", "text": "Формула площі трапеції: \\(S = \\tfrac{(a+b)}{2} \\cdot h\\)."},
+        {"id": "s2", "text": "Підставимо: \\(a = 8, b = 14, h = 5\\)."},
+        {"id": "s3", "text": "Обчислимо: \\(S = \\tfrac{(8+14)}{2} \\cdot 5 = 11 \\cdot 5\\)."},
+        {"id": "s4", "text": "Отримаємо: \\(S = 55\\)."}
+      ],
+      "correctOrder": ["s1", "s2", "s3", "s4"]
+    }
+  },
+  "explanation": "За формулою площі трапеції: \\(S = \\tfrac{(a+b)}{2} \\cdot h = \\tfrac{(8+14)}{2} \\cdot 5 = 55\\).",
+  "scoring": {
+    "points": 1,
+    "partialCredit": false
+  }
+}

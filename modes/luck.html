@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Прокачай удачу</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <style>
+    .stats { display:flex; gap:10px; align-items:center; margin:10px 0; }
+    .options { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-top:20px; }
+    .options button { padding:14px; font-weight:600; font-size:18px; }
+    .result { margin-top:16px; font-size:18px; }
+    .hacks { margin-top:20px; background:#fff; border:1px solid var(--line); border-radius:18px; padding:16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <a class="btn" href="../index.html">← Назад</a>
+      <span class="badge">Прокачай удачу</span>
+    </div>
+    <div class="stats">
+      <span class="badge">Спроб: <strong id="st-total">0</strong></span>
+      <span class="badge">Вгадано: <strong id="st-correct">0</strong></span>
+      <span class="badge"><strong id="st-percent">0%</strong></span>
+    </div>
+    <div id="root"></div>
+  </div>
+  <script src="luck.js"></script>
+</body>
+</html>

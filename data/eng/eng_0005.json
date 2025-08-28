@@ -1,0 +1,33 @@
+{
+"id": "eng_0005",
+"subject": "eng",
+"theme": "Quantifiers",
+"skills": ["Grammar"],
+"topic": "Many / Much / Few / Little",
+"grade": 11,
+"difficulty": "easy",
+"meta": { "tags": ["НМТ","grammar"], "timeLimitSec": 60, "version": 2 },
+"body": { "text": "There aren’t ____ chairs in the room.", "media": [] },
+"variants": {
+"short_answer": { "answers": ["many", "Many"] },
+"multiple_choice": {
+"options": ["much", "many", "few", "little"],
+"correct": [1],
+"shuffle": true
+},
+"boolean": {
+"statement": "Правильний варіант — 'There aren’t many chairs in the room.'",
+"value": true
+},
+"sequence": {
+"items": [
+{"id":"s1","text":"Визначити іменник 'chairs' — злічуваний у множині"},
+{"id":"s2","text":"Пригадати правило: для множини в запереченні використовуємо 'many'"},
+{"id":"s3","text":"Заповнити пропуск: 'There aren’t many chairs...'"}
+],
+"correctOrder": ["s1","s2","s3"]
+}
+},
+"explanation": "Оскільки 'chairs' — злічуваний іменник у множині, у заперечних реченнях правильно використовувати 'many'.",
+"scoring": { "points": 1, "partialCredit": false }
+}

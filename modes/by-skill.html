@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Тренажер за скілами</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <style>
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .tab{padding:10px 14px;border:1px solid #ddd;border-radius:12px;background:#fff;cursor:pointer}
+    .tab.active{border-color:var(--brand); box-shadow:0 0 0 3px var(--ring)}
+    .panel{display:none;margin-top:14px}
+    .panel.active{display:block}
+    .themes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+    .theme-btn{display:block;text-align:left;padding:12px 14px;border:1px solid #ddd;border-radius:12px;background:#fff;cursor:pointer}
+    .crumbs{display:flex;gap:8px;align-items:center;margin:10px 0;color:var(--muted)}
+  </style>
+
+  <!-- MathJax -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(','\\)'], ['$', '$']], displayMath: [['\\[','\\]'], ['$$','$$']] },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <a class="btn" href="../index.html">← Назад</a>
+      <span class="badge">Тренажер за скілами</span>
+    </div>
+
+    <!-- Вкладки предметів -->
+    <div class="tabs" id="subject-tabs"></div>
+    <!-- Панелі зі списками скілів -->
+    <div id="subject-panels"></div>
+
+    <!-- Контейнер тренажера -->
+    <div id="quiz-root" style="margin-top:20px;"></div>
+  </div>
+
+  <script src="../libs/jquery.min.js"></script>
+  <script src="../engine/loader.js"></script>
+  <script src="../engine/renderers.js"></script>
+  <script src="../engine/scoring.js"></script>
+  <script src="by-skill.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+"id": "eng_0007",
+"subject": "eng",
+"theme": "Comparatives",
+"skills": ["Grammar"],
+"topic": "Comparative adjectives and adverbs",
+"grade": 11,
+"difficulty": "easy",
+"meta": { "tags": ["НМТ","grammar"], "timeLimitSec": 60, "version": 2 },
+"body": { "text": "She runs ____ than her brother.", "media": [] },
+"variants": {
+"short_answer": { "answers": ["faster", "Faster"] },
+"multiple_choice": {
+"options": ["fast", "faster", "fastest", "more fast"],
+"correct": [1],
+"shuffle": true
+},
+"boolean": {
+"statement": "Правильна форма: 'She runs faster than her brother.'",
+"value": true
+},
+"sequence": {
+"items": [
+{"id":"s1","text":"Визначити слово 'fast' як прислівник"},
+{"id":"s2","text":"Утворити ступінь порівняння (comparative) — 'faster'"},
+{"id":"s3","text":"Поставити у речення: 'She runs faster than her brother'"}
+],
+"correctOrder": ["s1","s2","s3"]
+}
+},
+"explanation": "У порівняннях вживається comparative форма. 'Fast' → 'faster'. Тому правильна відповідь: 'She runs faster than her brother.'",
+"scoring": { "points": 1, "partialCredit": false }
+}

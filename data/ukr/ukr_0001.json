@@ -1,0 +1,19 @@
+{
+  "id": "ukr_0001",
+  "subject": "ukr",
+  "topic": "Орфографія",
+  "grade": 11,
+  "difficulty": "easy",
+  "meta": { "tags": ["НМТ","мова"], "version": 1 },
+  "body": { "text": "Виберіть правильний варіант написання.", "media": [] },
+  "variants": {
+    "multiple_choice": {
+      "options": ["будь-що","будь що","будь- що"],
+      "correct": [0],
+      "shuffle": true
+    },
+    "boolean": { "statement": "Правильне написання: «будь-що».", "value": true }
+  },
+  "explanation": "З часткою будь- пишемо через дефіс.",
+  "scoring": { "points": 1, "partialCredit": false }
+}

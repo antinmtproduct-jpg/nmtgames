@@ -1,0 +1,33 @@
+{
+"id": "history_0001",
+"subject": "history",
+"theme": "Київська Русь",
+"skills": ["Дати", "Історичні події"],
+"topic": "Хрещення Русі",
+"grade": 11,
+"difficulty": "medium",
+"meta": { "tags": ["НМТ","історія"], "timeLimitSec": 60, "version": 2 },
+"body": { "text": "Коли відбулося Хрещення Русі?", "media": [] },
+"variants": {
+"short_answer": { "answers": ["988", "988 рік", "у 988 році"] },
+"multiple_choice": {
+"options": ["980 рік", "988 рік", "1015 рік", "1054 рік"],
+"correct": [1],
+"shuffle": true
+},
+"boolean": {
+"statement": "Хрещення Русі відбулося у 988 році.",
+"value": true
+},
+"sequence": {
+"items": [
+{"id":"s1","text":"Князь Володимир обирає християнство"},
+{"id":"s2","text":"Володимир охрещується сам"},
+{"id":"s3","text":"Хрещення населення Русі у Києві"}
+],
+"correctOrder": ["s1","s2","s3"]
+}
+},
+"explanation": "Хрещення Русі відбулося у 988 році за князювання Володимира Великого.",
+"scoring": { "points": 1, "partialCredit": false }
+}

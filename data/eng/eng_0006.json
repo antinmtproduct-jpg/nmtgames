@@ -1,0 +1,33 @@
+{
+"id": "eng_0006",
+"subject": "eng",
+"theme": "Conditionals",
+"skills": ["Grammar"],
+"topic": "First Conditional",
+"grade": 11,
+"difficulty": "easy",
+"meta": { "tags": ["НМТ","grammar"], "timeLimitSec": 60, "version": 2 },
+"body": { "text": "If we hurry, we ____ catch the train.", "media": [] },
+"variants": {
+"short_answer": { "answers": ["will", "Will"] },
+"multiple_choice": {
+"options": ["could", "can", "will", "might"],
+"correct": [2],
+"shuffle": true
+},
+"boolean": {
+"statement": "У First Conditional правильна форма — <b>'we might catch'</b>.",
+"value": true
+},
+"sequence": {
+"items": [
+{"id":"s1","text":"Визначити, що це First Conditional"},
+{"id":"s2","text":"Умовна частина в Present Simple: 'If we hurry'"},
+{"id":"s3","text":"Головна частина у Future Simple: 'we will catch'"}
+],
+"correctOrder": ["s1","s2","s3"]
+}
+},
+"explanation": "У First Conditional вживаємо Present Simple в умові та Future Simple в результаті. Тому правильно: 'If we hurry, we will catch the train.'",
+"scoring": { "points": 1, "partialCredit": false }
+}
